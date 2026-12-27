@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRG Missions</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <h1>Deep Rock Galactic - Mission Calendar</h1>
+    <div id="input">
+        <div class="time-container">
+            <label for="time">Time</label>
+            <input type="datetime-local" name="time" id="time">
+            <div class="time-controls">
+                <input type="button" value="<" id="previous" title="Previous cycle">
+                <input type="button" value="0" id="current" title="Current cycle">
+                <input type="button" value=">" id="next" title="Next cycle">
+            </div>
+        </div>
+        <div id="filters"></div>
+    </div>
+    <div id="output"></div>
+
+    <script src="index.js" type="module"></script>
+</body>
+
+</html>

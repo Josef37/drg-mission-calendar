@@ -1,0 +1,90 @@
+import { dicts } from "./dicts.js";
+import { Filter } from "./filter.js";
+import { requestMissionsForTime } from "./request.js";
+import { SortTable } from "./sort-table.js";
+
+const updateMissions = async () => {
+    const time = getTimeFromInput()
+
+    const missions = await requestMissionsForTime(time)
+    if (!missions) {
+        console.log("Failed to get mission data for given time.")
+        return
+    }
+    console.log({ missions, filters })
+    const filteredMissions = missions.filter(
+        mission => filters.every(filter => filter.filterMission(mission))
+    )
+    table.setData(filteredMissions)
+}
+
+const MINUTES = 60 * 1000
+const roundTimeToCycle = (time) => {
+    return time - (time % (30 * MINUTES))
+}
+const addCycles = (amount) => {
+    const time = getTimeFromInput()
+    const newTime = roundTimeToCycle(time) + amount * (30 * MINUTES)
+    timeInput.value = getLocalDatetime(new Date(newTime))
+    updateMissions()
+}
+const setToCurrent = () => {
+    const newTime = roundTimeToCycle(new Date())
+    timeInput.value = getLocalDatetime(new Date(newTime))
+    updateMissions()
+}
+
+const getLocalDatetime = (date = new Date()) => {
+    const offsetMs = date.getTimezoneOffset() * 60 * 1000
+    return new Date(date.getTime() - offsetMs).toISOString().slice(0, -8)
+}
+
+const timeInput = document.querySelector('#time')
+timeInput.step = 30 * 60
+const getTimeFromInput = () => new Date(timeInput.value).getTime()
+timeInput.addEventListener('change', updateMissions)
+
+document.querySelector('#previous')
+    .addEventListener('click', () => addCycles(-1))
+document.querySelector('#current')
+    .addEventListener('click', () => setToCurrent())
+document.querySelector('#next')
+    .addEventListener('click', () => addCycles(1))
+
+const filters = []
+const capitalize = (string) => `${string?.[0]?.toUpperCase() ?? ''}${string.slice(1)}`
+const createFilter = (key, values, transform) => {
+    const filter = new Filter(key, updateMissions, transform)
+    const legend = capitalize(key)
+    const options = values.toSorted()
+        .map(value => ({ id: `${key}.${value}`, value, label: value || `(none)` }))
+    const element = filter.createElement(legend, options)
+
+    filters.push(filter)
+    document.querySelector('#filters').append(element)
+}
+createFilter('biome', dicts.biome)
+createFilter('primary', dicts.primary)
+createFilter('secondary', dicts.secondary)
+createFilter('duration', ["1", "2", "3"], _ => _.toString())
+createFilter('complexity', ["1", "2", "3"], _ => _.toString())
+createFilter('mutator', dicts.mutator)
+createFilter('warnings', dicts.warning)
+createFilter('seasons', ["0", "1", "2", "3", "4", "5", "6", "7"], _ => _.toString())
+
+
+const output = document.querySelector('#output')
+const table = new SortTable(output, [
+    { key: `name`, title: `Name` },
+    { key: `biome`, title: `Biome` },
+    { key: `primary`, title: `Primary` },
+    { key: `secondary`, title: `Secondary` },
+    { key: `duration`, title: `Duration` },
+    { key: `complexity`, title: `Complexity` },
+    { key: `mutator`, title: `Mutator` },
+    { key: `warnings`, title: `Warnings` },
+    { key: `seasons`, title: `Seasons` },
+])
+
+// align to 30 minute cycles and fetch once at the start
+setToCurrent()
