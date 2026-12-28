@@ -12,7 +12,6 @@ const updateMissions = async () => {
         console.log("Failed to get mission data for given time.")
         return
     }
-    console.log({ missions, filters })
     const filteredMissions = missions.filter(
         mission => filters.every(filter => filter.filterMission(mission))
     )
