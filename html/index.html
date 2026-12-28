@@ -13,14 +13,18 @@
     <div id="input">
         <div class="time-container">
             <label for="time">Time</label>
-            <input type="datetime-local" name="time" id="time">
-            <div class="time-controls">
-                <input type="button" value="<" id="previous" title="Previous cycle">
-                <input type="button" value="0" id="current" title="Current cycle">
-                <input type="button" value=">" id="next" title="Next cycle">
+            <div class="time-inputs">
+                <input type="datetime-local" name="time" id="time">
+                <div class="time-controls">
+                    <input type="button" value="<" id="previous" title="Previous cycle">
+                    <input type="button" value="0" id="current" title="Current cycle">
+                    <input type="button" value=">" id="next" title="Next cycle">
+                </div>
             </div>
         </div>
-        <div id="filters"></div>
+        <button id="toggle-filters">Show/Hide Filters</button>
+        <div id="filters">
+        </div>
     </div>
     <div id="output"></div>
 

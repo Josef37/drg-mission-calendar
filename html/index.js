@@ -74,6 +74,8 @@ createFilter('mutator', dicts.mutator)
 createFilter('warnings', dicts.warning)
 createFilter('seasons', [["0", "Unseasoned"], ["1", "Season 1+2"], ["3", "Season 3+4"], ["4", "Season 4"], ["5", "Season 5"], ["6", "Season 6"], ["7", "Season 7"]], _ => _.toString())
 
+document.querySelector('#toggle-filters')
+    .addEventListener('click', () => document.querySelector('#filters').classList.toggle('hidden'))
 
 const output = document.querySelector('#output')
 const table = new SortTable(output, [
