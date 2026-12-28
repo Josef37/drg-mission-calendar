@@ -23,7 +23,7 @@
 }
 
 #filters fieldset {
-    height: 150px;
+    height: 175px;
     overflow: scroll;
     border-color: var(--border-color);
 }

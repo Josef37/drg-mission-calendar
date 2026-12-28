@@ -1,3 +1,4 @@
+import { compareItems } from "./compare.js";
 import { dicts } from "./dicts.js";
 import { Filter } from "./filter.js";
 import { requestMissionsForTime } from "./request.js";
@@ -56,8 +57,10 @@ const capitalize = (string) => `${string?.[0]?.toUpperCase() ?? ''}${string.slic
 const createFilter = (key, values, transform) => {
     const filter = new Filter(key, updateMissions, transform)
     const legend = capitalize(key)
-    const options = values.toSorted()
-        .map(value => ({ id: `${key}.${value}`, value, label: value || `(none)` }))
+    const options = values
+        .map(value => Array.isArray(value) ? { value: value[0], label: value[1] } : { value, label: value || `(none)` })
+        .map(({ value, label }) => ({ id: `${key}.${value}`, value, label }))
+        .toSorted(compareItems)
     const element = filter.createElement(legend, options)
 
     filters.push(filter)
@@ -70,7 +73,7 @@ createFilter('duration', ["1", "2", "3"], _ => _.toString())
 createFilter('complexity', ["1", "2", "3"], _ => _.toString())
 createFilter('mutator', dicts.mutator)
 createFilter('warnings', dicts.warning)
-createFilter('seasons', ["0", "1", "2", "3", "4", "5", "6", "7"], _ => _.toString())
+createFilter('seasons', [["0", "Unseasoned"], ["1", "Season 1+2"], ["3", "Season 3+4"], ["4", "Season 4"], ["5", "Season 5"], ["6", "Season 6"], ["7", "Season 7"]], _ => _.toString())
 
 
 const output = document.querySelector('#output')
