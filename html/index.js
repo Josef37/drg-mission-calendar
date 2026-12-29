@@ -65,13 +65,13 @@ const createFilter = (key, values, transform) => {
     filters.push(filter)
     document.querySelector('#filters').append(element)
 }
-createFilter('biome', dicts.biome)
-createFilter('primary', dicts.primary)
-createFilter('secondary', dicts.secondary)
+createFilter('biome', dicts.biome.toSorted())
+createFilter('primary', dicts.primary.toSorted())
+createFilter('secondary', dicts.secondary.toSorted())
 createFilter('duration', ["1", "2", "3"], _ => _.toString())
 createFilter('complexity', ["1", "2", "3"], _ => _.toString())
-createFilter('mutator', dicts.mutator)
-createFilter('warnings', dicts.warning)
+createFilter('mutator', dicts.mutator.toSorted())
+createFilter('warnings', dicts.warning.toSorted())
 createFilter('seasons', [["0", "Unseasoned"], ["1", "Season 1+2"], ["3", "Season 3+4"], ["4", "Season 4"], ["5", "Season 5"], ["6", "Season 6"], ["7", "Season 7"]], _ => _.toString())
 
 document.querySelector('#toggle-filters')
